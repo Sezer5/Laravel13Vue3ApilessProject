@@ -3,7 +3,7 @@
 -- https://www.phpmyadmin.net/
 --
 -- Anamakine: 127.0.0.1
--- Üretim Zamanı: 24 Haz 2026, 11:39:57
+-- Üretim Zamanı: 26 Haz 2026, 13:57:27
 -- Sunucu sürümü: 10.4.32-MariaDB
 -- PHP Sürümü: 8.3.30
 
@@ -64,11 +64,11 @@ CREATE TABLE `colors` (
 --
 
 INSERT INTO `colors` (`id`, `name`, `slug`, `created_at`, `updated_at`) VALUES
-(2, 'Blue', 'blue', '2026-06-24 05:06:14', '2026-06-24 05:06:14'),
-(3, 'Black', 'black', '2026-06-24 05:06:20', '2026-06-24 05:06:20'),
-(4, 'Red', 'red', '2026-06-24 05:08:20', '2026-06-24 05:08:20'),
-(5, 'Green', 'green', '2026-06-24 05:08:27', '2026-06-24 05:08:27'),
-(6, 'Gray', 'gray', '2026-06-24 05:08:34', '2026-06-24 05:08:34');
+(1, 'Kırmızı', 'kirmizi', '2026-06-26 08:59:23', '2026-06-26 08:59:23'),
+(2, 'Mavi', 'mavi', '2026-06-26 08:59:23', '2026-06-26 08:59:23'),
+(3, 'Yeşil', 'yesil', '2026-06-26 08:59:23', '2026-06-26 08:59:23'),
+(4, 'Siyah', 'siyah', '2026-06-26 08:59:23', '2026-06-26 08:59:23'),
+(5, 'Beyaz', 'beyaz', '2026-06-26 08:59:23', '2026-06-26 08:59:23');
 
 -- --------------------------------------------------------
 
@@ -89,16 +89,42 @@ CREATE TABLE `color_product` (
 --
 
 INSERT INTO `color_product` (`id`, `color_id`, `product_id`, `created_at`, `updated_at`) VALUES
-(7, 5, 2, NULL, NULL),
-(8, 6, 2, NULL, NULL),
-(9, 2, 3, NULL, NULL),
-(10, 4, 3, NULL, NULL),
-(11, 5, 3, NULL, NULL),
-(12, 2, 4, NULL, NULL),
-(13, 4, 4, NULL, NULL),
-(14, 5, 4, NULL, NULL),
-(15, 3, 5, NULL, NULL),
-(16, 4, 5, NULL, NULL);
+(1, 1, 1, NULL, NULL),
+(2, 2, 1, NULL, NULL),
+(3, 5, 1, NULL, NULL),
+(4, 1, 2, NULL, NULL),
+(5, 2, 2, NULL, NULL),
+(6, 1, 3, NULL, NULL),
+(7, 3, 3, NULL, NULL),
+(8, 2, 4, NULL, NULL),
+(9, 5, 4, NULL, NULL),
+(10, 4, 5, NULL, NULL),
+(11, 5, 5, NULL, NULL),
+(12, 4, 6, NULL, NULL),
+(13, 1, 7, NULL, NULL),
+(14, 2, 7, NULL, NULL),
+(15, 5, 7, NULL, NULL),
+(16, 4, 8, NULL, NULL),
+(17, 3, 9, NULL, NULL),
+(18, 5, 10, NULL, NULL),
+(19, 3, 11, NULL, NULL),
+(20, 3, 12, NULL, NULL),
+(21, 4, 12, NULL, NULL),
+(22, 1, 13, NULL, NULL),
+(23, 2, 13, NULL, NULL),
+(24, 5, 13, NULL, NULL),
+(25, 1, 14, NULL, NULL),
+(26, 1, 15, NULL, NULL),
+(27, 2, 16, NULL, NULL),
+(28, 5, 16, NULL, NULL),
+(29, 4, 17, NULL, NULL),
+(30, 2, 18, NULL, NULL),
+(31, 4, 18, NULL, NULL),
+(32, 1, 19, NULL, NULL),
+(33, 4, 19, NULL, NULL),
+(34, 5, 19, NULL, NULL),
+(35, 4, 20, NULL, NULL),
+(36, 5, 20, NULL, NULL);
 
 -- --------------------------------------------------------
 
@@ -171,11 +197,12 @@ INSERT INTO `migrations` (`id`, `migration`, `batch`) VALUES
 (1, '0001_01_01_000000_create_users_table', 1),
 (2, '0001_01_01_000001_create_cache_table', 1),
 (3, '0001_01_01_000002_create_jobs_table', 1),
-(4, '2026_06_24_054234_create_roles_table', 2),
-(5, '2026_06_24_054242_create_role_users_table', 2),
-(6, '2026_06_24_063512_create_colors_table', 3),
-(7, '2026_06_24_081513_create_products_table', 4),
-(8, '2026_06_24_083108_create_color_product_table', 4);
+(4, '2026_06_24_054234_create_roles_table', 1),
+(5, '2026_06_24_054242_create_role_users_table', 1),
+(6, '2026_06_24_063512_create_colors_table', 1),
+(7, '2026_06_24_081513_create_products_table', 1),
+(8, '2026_06_24_083108_create_color_product_table', 1),
+(9, '2026_06_24_120808_create_personal_access_tokens_table', 1);
 
 -- --------------------------------------------------------
 
@@ -187,6 +214,25 @@ CREATE TABLE `password_reset_tokens` (
   `email` varchar(255) NOT NULL,
   `token` varchar(255) NOT NULL,
   `created_at` timestamp NULL DEFAULT NULL
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+-- --------------------------------------------------------
+
+--
+-- Tablo için tablo yapısı `personal_access_tokens`
+--
+
+CREATE TABLE `personal_access_tokens` (
+  `id` bigint(20) UNSIGNED NOT NULL,
+  `tokenable_type` varchar(255) NOT NULL,
+  `tokenable_id` bigint(20) UNSIGNED NOT NULL,
+  `name` text NOT NULL,
+  `token` varchar(64) NOT NULL,
+  `abilities` text DEFAULT NULL,
+  `last_used_at` timestamp NULL DEFAULT NULL,
+  `expires_at` timestamp NULL DEFAULT NULL,
+  `created_at` timestamp NULL DEFAULT NULL,
+  `updated_at` timestamp NULL DEFAULT NULL
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
 -- --------------------------------------------------------
@@ -209,10 +255,26 @@ CREATE TABLE `products` (
 --
 
 INSERT INTO `products` (`id`, `name`, `desc`, `thumbnail`, `created_at`, `updated_at`) VALUES
-(2, 'T-Shirt for Mens', 'Lorem Ipsum is simply dummy text of the printing and typesetting industry. Lorem Ipsum has been the industry\'s standard dummy text ever since 1966, when designers at Letraset and James Mosley, the librarian at St Bride Printing Library in London, took a 1914 Cicero translation and scrambled it to make dummy text for Letraset\'s Body Type sheets. It has survived not only many decades, but also the leap into electronic typesetting, remaining essentially unchanged. It was popularised thanks to these sheets and more recently with desktop publishing software like Aldus PageMaker and Microsoft Word including versions of Lorem Ipsum.', 'storage/images/product/ZeOyEp6KLwCs6iHnq4hiImAcS0LD8cvMlrjBShTV.jpg', '2026-06-24 08:27:31', '2026-06-24 08:35:54'),
-(3, 'T-Shirt for Women', 'Lorem Ipsum is simply dummy text of the printing and typesetting industry. Lorem Ipsum has been the industry\'s standard dummy text ever since 1966, when designers at Letraset and James Mosley, the librarian at St Bride Printing Library in London, took a 1914 Cicero translation and scrambled it to make dummy text for Letraset\'s Body Type sheets. It has survived not only many decades, but also the leap into electronic typesetting, remaining essentially unchanged. It was popularised thanks to these sheets and more recently with desktop publishing software like Aldus PageMaker and Microsoft Word including versions of Lorem Ipsum.', 'storage/images/product/gxQVX9Ih5C7l9jL2cLZ4AETFCu2g952cCnT1IA4g.jpg', '2026-06-24 08:36:34', '2026-06-24 08:36:34'),
-(4, 'Old Man Tshirt', 'Lorem Ipsum is simply dummy text of the printing and typesetting industry. Lorem Ipsum has been the industry\'s standard dummy text ever since 1966, when designers at Letraset and James Mosley, the librarian at St Bride Printing Library in London, took a 1914 Cicero translation and scrambled it to make dummy text for Letraset\'s Body Type sheets. It has survived not only many decades, but also the leap into electronic typesetting, remaining essentially unchanged. It was popularised thanks to these sheets and more recently with desktop publishing software like Aldus PageMaker and Microsoft Word including versions of Lorem Ipsum.', 'storage/images/product/HW9YfIzdwi1SO4HJrl02pbO6u7hAFdeseHUE476L.jpg', '2026-06-24 08:36:56', '2026-06-24 08:36:56'),
-(5, 'Old Women', 'Lorem Ipsum is simply dummy text of the printing and typesetting industry. Lorem Ipsum has been the industry\'s standard dummy text ever since 1966, when designers at Letraset and James Mosley, the librarian at St Bride Printing Library in London, took a 1914 Cicero translation and scrambled it to make dummy text for Letraset\'s Body Type sheets. It has survived not only many decades, but also the leap into electronic typesetting, remaining essentially unchanged. It was popularised thanks to these sheets and more recently with desktop publishing software like Aldus PageMaker and Microsoft Word including versions of Lorem Ipsum.', 'storage/images/product/4R4TEE7paYt27Mlv2HQHr4d8wqWApRYC6MMWdICn.jpg', '2026-06-24 08:37:16', '2026-06-24 08:37:16');
+(1, 'iste', 'Lorem ipsum dolor sit amet consectetur adipisicing elit. Nobis doloremque, sunt odio numquam quidem corrupti explicabo dolore eaque molestias error exercitationem dolor ipsa enim, molestiae obcaecati neque eos. Qui, error.', 'https://cdn.pixabay.com/photo/2021/08/03/06/47/clock-6518632_1280.jpg', '2026-06-26 08:59:23', '2026-06-26 08:59:23'),
+(2, 'exercitationem', 'Lorem ipsum dolor sit amet consectetur adipisicing elit. Nobis doloremque, sunt odio numquam quidem corrupti explicabo dolore eaque molestias error exercitationem dolor ipsa enim, molestiae obcaecati neque eos. Qui, error.', 'https://cdn.pixabay.com/photo/2021/08/03/06/47/clock-6518632_1280.jpg', '2026-06-26 08:59:23', '2026-06-26 08:59:23'),
+(3, 'aut', 'Lorem ipsum dolor sit amet consectetur adipisicing elit. Nobis doloremque, sunt odio numquam quidem corrupti explicabo dolore eaque molestias error exercitationem dolor ipsa enim, molestiae obcaecati neque eos. Qui, error.', 'https://cdn.pixabay.com/photo/2021/08/03/06/47/clock-6518632_1280.jpg', '2026-06-26 08:59:23', '2026-06-26 08:59:23'),
+(4, 'soluta', 'Lorem ipsum dolor sit amet consectetur adipisicing elit. Nobis doloremque, sunt odio numquam quidem corrupti explicabo dolore eaque molestias error exercitationem dolor ipsa enim, molestiae obcaecati neque eos. Qui, error.', 'https://cdn.pixabay.com/photo/2021/08/03/06/47/clock-6518632_1280.jpg', '2026-06-26 08:59:23', '2026-06-26 08:59:23'),
+(5, 'nam', 'Lorem ipsum dolor sit amet consectetur adipisicing elit. Nobis doloremque, sunt odio numquam quidem corrupti explicabo dolore eaque molestias error exercitationem dolor ipsa enim, molestiae obcaecati neque eos. Qui, error.', 'https://cdn.pixabay.com/photo/2021/08/03/06/47/clock-6518632_1280.jpg', '2026-06-26 08:59:23', '2026-06-26 08:59:23'),
+(6, 'cum', 'Lorem ipsum dolor sit amet consectetur adipisicing elit. Nobis doloremque, sunt odio numquam quidem corrupti explicabo dolore eaque molestias error exercitationem dolor ipsa enim, molestiae obcaecati neque eos. Qui, error.', 'https://cdn.pixabay.com/photo/2021/08/03/06/47/clock-6518632_1280.jpg', '2026-06-26 08:59:23', '2026-06-26 08:59:23'),
+(7, 'aut', 'Lorem ipsum dolor sit amet consectetur adipisicing elit. Nobis doloremque, sunt odio numquam quidem corrupti explicabo dolore eaque molestias error exercitationem dolor ipsa enim, molestiae obcaecati neque eos. Qui, error.', 'https://cdn.pixabay.com/photo/2021/08/03/06/47/clock-6518632_1280.jpg', '2026-06-26 08:59:23', '2026-06-26 08:59:23'),
+(8, 'enim', 'Lorem ipsum dolor sit amet consectetur adipisicing elit. Nobis doloremque, sunt odio numquam quidem corrupti explicabo dolore eaque molestias error exercitationem dolor ipsa enim, molestiae obcaecati neque eos. Qui, error.', 'https://cdn.pixabay.com/photo/2021/08/03/06/47/clock-6518632_1280.jpg', '2026-06-26 08:59:23', '2026-06-26 08:59:23'),
+(9, 'iste', 'Lorem ipsum dolor sit amet consectetur adipisicing elit. Nobis doloremque, sunt odio numquam quidem corrupti explicabo dolore eaque molestias error exercitationem dolor ipsa enim, molestiae obcaecati neque eos. Qui, error.', 'https://cdn.pixabay.com/photo/2021/08/03/06/47/clock-6518632_1280.jpg', '2026-06-26 08:59:23', '2026-06-26 08:59:23'),
+(10, 'magnam', 'Lorem ipsum dolor sit amet consectetur adipisicing elit. Nobis doloremque, sunt odio numquam quidem corrupti explicabo dolore eaque molestias error exercitationem dolor ipsa enim, molestiae obcaecati neque eos. Qui, error.', 'https://cdn.pixabay.com/photo/2021/08/03/06/47/clock-6518632_1280.jpg', '2026-06-26 08:59:23', '2026-06-26 08:59:23'),
+(11, 'iure', 'Lorem ipsum dolor sit amet consectetur adipisicing elit. Nobis doloremque, sunt odio numquam quidem corrupti explicabo dolore eaque molestias error exercitationem dolor ipsa enim, molestiae obcaecati neque eos. Qui, error.', 'https://cdn.pixabay.com/photo/2021/08/03/06/47/clock-6518632_1280.jpg', '2026-06-26 08:59:23', '2026-06-26 08:59:23'),
+(12, 'facere', 'Lorem ipsum dolor sit amet consectetur adipisicing elit. Nobis doloremque, sunt odio numquam quidem corrupti explicabo dolore eaque molestias error exercitationem dolor ipsa enim, molestiae obcaecati neque eos. Qui, error.', 'https://cdn.pixabay.com/photo/2021/08/03/06/47/clock-6518632_1280.jpg', '2026-06-26 08:59:23', '2026-06-26 08:59:23'),
+(13, 'aut', 'Lorem ipsum dolor sit amet consectetur adipisicing elit. Nobis doloremque, sunt odio numquam quidem corrupti explicabo dolore eaque molestias error exercitationem dolor ipsa enim, molestiae obcaecati neque eos. Qui, error.', 'https://cdn.pixabay.com/photo/2021/08/03/06/47/clock-6518632_1280.jpg', '2026-06-26 08:59:23', '2026-06-26 08:59:23'),
+(14, 'et', 'Lorem ipsum dolor sit amet consectetur adipisicing elit. Nobis doloremque, sunt odio numquam quidem corrupti explicabo dolore eaque molestias error exercitationem dolor ipsa enim, molestiae obcaecati neque eos. Qui, error.', 'https://cdn.pixabay.com/photo/2021/08/03/06/47/clock-6518632_1280.jpg', '2026-06-26 08:59:23', '2026-06-26 08:59:23'),
+(15, 'molestiae', 'Lorem ipsum dolor sit amet consectetur adipisicing elit. Nobis doloremque, sunt odio numquam quidem corrupti explicabo dolore eaque molestias error exercitationem dolor ipsa enim, molestiae obcaecati neque eos. Qui, error.', 'https://cdn.pixabay.com/photo/2021/08/03/06/47/clock-6518632_1280.jpg', '2026-06-26 08:59:23', '2026-06-26 08:59:23'),
+(16, 'rem', 'Lorem ipsum dolor sit amet consectetur adipisicing elit. Nobis doloremque, sunt odio numquam quidem corrupti explicabo dolore eaque molestias error exercitationem dolor ipsa enim, molestiae obcaecati neque eos. Qui, error.', 'https://cdn.pixabay.com/photo/2021/08/03/06/47/clock-6518632_1280.jpg', '2026-06-26 08:59:23', '2026-06-26 08:59:23'),
+(17, 'autem', 'Lorem ipsum dolor sit amet consectetur adipisicing elit. Nobis doloremque, sunt odio numquam quidem corrupti explicabo dolore eaque molestias error exercitationem dolor ipsa enim, molestiae obcaecati neque eos. Qui, error.', 'https://cdn.pixabay.com/photo/2021/08/03/06/47/clock-6518632_1280.jpg', '2026-06-26 08:59:23', '2026-06-26 08:59:23'),
+(18, 'quod', 'Lorem ipsum dolor sit amet consectetur adipisicing elit. Nobis doloremque, sunt odio numquam quidem corrupti explicabo dolore eaque molestias error exercitationem dolor ipsa enim, molestiae obcaecati neque eos. Qui, error.', 'https://cdn.pixabay.com/photo/2021/08/03/06/47/clock-6518632_1280.jpg', '2026-06-26 08:59:23', '2026-06-26 08:59:23'),
+(19, 'ea', 'Lorem ipsum dolor sit amet consectetur adipisicing elit. Nobis doloremque, sunt odio numquam quidem corrupti explicabo dolore eaque molestias error exercitationem dolor ipsa enim, molestiae obcaecati neque eos. Qui, error.', 'https://cdn.pixabay.com/photo/2021/08/03/06/47/clock-6518632_1280.jpg', '2026-06-26 08:59:23', '2026-06-26 08:59:23'),
+(20, 'itaque', 'Lorem ipsum dolor sit amet consectetur adipisicing elit. Nobis doloremque, sunt odio numquam quidem corrupti explicabo dolore eaque molestias error exercitationem dolor ipsa enim, molestiae obcaecati neque eos. Qui, error.', 'https://cdn.pixabay.com/photo/2021/08/03/06/47/clock-6518632_1280.jpg', '2026-06-26 08:59:23', '2026-06-26 08:59:23');
 
 -- --------------------------------------------------------
 
@@ -226,13 +288,6 @@ CREATE TABLE `roles` (
   `created_at` timestamp NULL DEFAULT NULL,
   `updated_at` timestamp NULL DEFAULT NULL
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
-
---
--- Tablo döküm verisi `roles`
---
-
-INSERT INTO `roles` (`id`, `name`, `created_at`, `updated_at`) VALUES
-(1, 'admin', NULL, NULL);
 
 -- --------------------------------------------------------
 
@@ -248,13 +303,6 @@ CREATE TABLE `role_user` (
   `updated_at` timestamp NULL DEFAULT NULL
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
---
--- Tablo döküm verisi `role_user`
---
-
-INSERT INTO `role_user` (`id`, `role_id`, `user_id`, `created_at`, `updated_at`) VALUES
-(1, 1, 1, NULL, NULL);
-
 -- --------------------------------------------------------
 
 --
@@ -269,13 +317,6 @@ CREATE TABLE `sessions` (
   `payload` longtext NOT NULL,
   `last_activity` int(11) NOT NULL
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
-
---
--- Tablo döküm verisi `sessions`
---
-
-INSERT INTO `sessions` (`id`, `user_id`, `ip_address`, `user_agent`, `payload`, `last_activity`) VALUES
-('g67NIiZjLxv0HyZLTp7eKwvPbCBjUqauhGfLBrVk', 1, '127.0.0.1', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/149.0.0.0 Safari/537.36', 'eyJfdG9rZW4iOiJRVGlJRERyYm5YSzNpQ2hveWJ1WjhjOHlJZjNXTFB0MHFyN2hSOEIwIiwiX2ZsYXNoIjp7Im5ldyI6W10sIm9sZCI6W119LCJfcHJldmlvdXMiOnsidXJsIjoiaHR0cDpcL1wvMTI3LjAuMC4xOjgwMDBcL2FkbWluXC9wcm9kdWN0Iiwicm91dGUiOiJhZG1pbi5wcm9kdWN0LmluZGV4In0sImxvZ2luX3dlYl81OWJhMzZhZGRjMmIyZjk0MDE1ODBmMDE0YzdmNThlYTRlMzA5ODlkIjoxfQ==', 1782301036);
 
 -- --------------------------------------------------------
 
@@ -299,7 +340,7 @@ CREATE TABLE `users` (
 --
 
 INSERT INTO `users` (`id`, `name`, `email`, `email_verified_at`, `password`, `remember_token`, `created_at`, `updated_at`) VALUES
-(1, 'sezer', 'admin@email.com', NULL, '$2y$12$aw5kh4ebs2V4rQFoTAch9OmF22CqI5gfkqRdIdZ1MYpUyhyULBRPi', NULL, NULL, '2026-06-24 03:25:09');
+(1, 'Cindy Weber', 'admin@email.com', NULL, '$2y$12$KpId82yzumGjFE3Lu6pNHOXeb.UxSwv732D7LN7LGCuqmsEvqg/pm', 'jCtShCPkev', '2026-06-26 08:59:23', '2026-06-26 08:59:23');
 
 --
 -- Dökümü yapılmış tablolar için indeksler
@@ -367,6 +408,15 @@ ALTER TABLE `password_reset_tokens`
   ADD PRIMARY KEY (`email`);
 
 --
+-- Tablo için indeksler `personal_access_tokens`
+--
+ALTER TABLE `personal_access_tokens`
+  ADD PRIMARY KEY (`id`),
+  ADD UNIQUE KEY `personal_access_tokens_token_unique` (`token`),
+  ADD KEY `personal_access_tokens_tokenable_type_tokenable_id_index` (`tokenable_type`,`tokenable_id`),
+  ADD KEY `personal_access_tokens_expires_at_index` (`expires_at`);
+
+--
 -- Tablo için indeksler `products`
 --
 ALTER TABLE `products`
@@ -409,13 +459,13 @@ ALTER TABLE `users`
 -- Tablo için AUTO_INCREMENT değeri `colors`
 --
 ALTER TABLE `colors`
-  MODIFY `id` bigint(20) UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=7;
+  MODIFY `id` bigint(20) UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=6;
 
 --
 -- Tablo için AUTO_INCREMENT değeri `color_product`
 --
 ALTER TABLE `color_product`
-  MODIFY `id` bigint(20) UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=17;
+  MODIFY `id` bigint(20) UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=37;
 
 --
 -- Tablo için AUTO_INCREMENT değeri `failed_jobs`
@@ -433,25 +483,31 @@ ALTER TABLE `jobs`
 -- Tablo için AUTO_INCREMENT değeri `migrations`
 --
 ALTER TABLE `migrations`
-  MODIFY `id` int(10) UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=9;
+  MODIFY `id` int(10) UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=10;
+
+--
+-- Tablo için AUTO_INCREMENT değeri `personal_access_tokens`
+--
+ALTER TABLE `personal_access_tokens`
+  MODIFY `id` bigint(20) UNSIGNED NOT NULL AUTO_INCREMENT;
 
 --
 -- Tablo için AUTO_INCREMENT değeri `products`
 --
 ALTER TABLE `products`
-  MODIFY `id` bigint(20) UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=6;
+  MODIFY `id` bigint(20) UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=21;
 
 --
 -- Tablo için AUTO_INCREMENT değeri `roles`
 --
 ALTER TABLE `roles`
-  MODIFY `id` bigint(20) UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=2;
+  MODIFY `id` bigint(20) UNSIGNED NOT NULL AUTO_INCREMENT;
 
 --
 -- Tablo için AUTO_INCREMENT değeri `role_user`
 --
 ALTER TABLE `role_user`
-  MODIFY `id` bigint(20) UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=2;
+  MODIFY `id` bigint(20) UNSIGNED NOT NULL AUTO_INCREMENT;
 
 --
 -- Tablo için AUTO_INCREMENT değeri `users`

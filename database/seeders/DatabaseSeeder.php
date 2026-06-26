@@ -15,11 +15,20 @@ class DatabaseSeeder extends Seeder
      */
     public function run(): void
     {
-        // User::factory(10)->create();
+        \App\Models\User::factory(1)->create();
 
-        User::factory()->create([
-            'name' => 'Test User',
-            'email' => 'test@example.com',
-        ]);
+        // Önce renkleri oluştur
+        $this->call([ColorSeeder::class]);
+
+        // Renk ID'lerini al
+        $colorIds = \App\Models\Color::all()->pluck('id');
+
+        // 20 tane ürün üret ve her birine rastgele renk ata
+        \App\Models\Product::factory(20)->create()->each(function ($product) use ($colorIds) {
+            // Her ürün için rastgele 1 ile 3 arası renk ata
+            $product->colors()->attach(
+                $colorIds->random(rand(1, 3))
+            );
+        });
     }
 }
